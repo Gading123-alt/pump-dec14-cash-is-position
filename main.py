@@ -246,7 +246,7 @@ def main():
             for _score, coin in candidates[:open_slots]:
                 if len(orders) >= 16:
                     break
-                size = min(BASE_SIZE, coin.real_quote * 0.009, cash * 0.22)
+                size = min(BASE_SIZE, coin.real_quote * 0.0098, cash * 0.22)
                 if relax < 1.0:
                     size = min(size, 0.18)
                 if size < MIN_SIZE:
