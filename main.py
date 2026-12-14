@@ -198,10 +198,12 @@ def main():
         # Guardrail: at least 20 distinct round trips. Relax late, small.
         need_more = len(traded) < 20
         relax = 1.0
-        if need_more and elapsed > 22000:
-            relax = 0.75
-        if need_more and elapsed > 40000:
-            relax = 0.55
+        if need_more and elapsed > 12000:
+            relax = 0.80
+        if need_more and elapsed > 26000:
+            relax = 0.62
+        if need_more and elapsed > 42000:
+            relax = 0.45
 
         open_slots = MAX_POSITIONS - len(positions) - sum(
             1 for m in pending if m not in positions)
@@ -234,8 +236,8 @@ def main():
                 # buy the first pullback after confirmation, not the
                 # vertical candle: price must be off its peak a little
                 # but not in freefall
-                if coin.peak and not (coin.peak * 0.76 <= coin.price
-                                      <= coin.peak * 0.91):
+                if coin.peak and not (coin.peak * 0.80 <= coin.price
+                                      <= coin.peak * 0.94):
                     continue
                 score = (len(coin.buyers) * 2 + coin.trades
                          + ratio * 6 + (rise - 1) * 30)
