@@ -16,21 +16,21 @@ import json
 LAMPORTS = 1_000_000_000
 
 # --- tunables -------------------------------------------------------------
-BASE_SIZE = 0.55          # SOL per entry at full conviction
+BASE_SIZE = 0.30          # SOL per entry at full conviction
 MIN_SIZE = 0.05           # SOL floor so round trips clear the 0.01 bar
 MAX_POSITIONS = 5
-MIN_REAL_RESERVE = 4.0    # SOL of real quote reserve before we touch a coin
-MIN_BUYERS = 8            # distinct buyers seen
-MIN_TRADES = 14
-MIN_BUY_RATIO = 2.4       # buy SOL / sell SOL
-MIN_RISE = 1.22           # price vs first seen
-MAX_RISE = 3.2            # already parabolic: refuse to chase
-MAX_AGE_SLOTS = 2600      # entry window after first sighting (~17 min)
-TAKE_PROFIT = 1.45
-STOP_LOSS = 0.82
-TRAIL_ARM = 1.25          # peak multiple that arms the trailing exit
-TRAIL_GIVEBACK = 0.88     # exit when price falls to this share of peak
-TIME_STOP_SLOTS = 3200
+MIN_REAL_RESERVE = 12.0   # SOL of real quote reserve before we touch a coin
+MIN_BUYERS = 18           # distinct buyers seen
+MIN_TRADES = 36
+MIN_BUY_RATIO = 3.6       # buy SOL / sell SOL
+MIN_RISE = 1.45           # price vs first seen
+MAX_RISE = 2.6            # already parabolic: refuse to chase
+MAX_AGE_SLOTS = 1800      # entry window after first sighting (~12 min)
+TAKE_PROFIT = 1.32
+STOP_LOSS = 0.88
+TRAIL_ARM = 1.18          # peak multiple that arms the trailing exit
+TRAIL_GIVEBACK = 0.90     # exit when price falls to this share of peak
+TIME_STOP_SLOTS = 2000
 BUY_SLIPPAGE_BPS = 900
 SELL_SLIPPAGE_BPS = 2200
 
