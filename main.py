@@ -234,8 +234,8 @@ def main():
                 # buy the first pullback after confirmation, not the
                 # vertical candle: price must be off its peak a little
                 # but not in freefall
-                if coin.peak and not (coin.peak * 0.80 <= coin.price
-                                      <= coin.peak * 0.94):
+                if coin.peak and not (coin.peak * 0.76 <= coin.price
+                                      <= coin.peak * 0.91):
                     continue
                 score = (len(coin.buyers) * 2 + coin.trades
                          + ratio * 6 + (rise - 1) * 30)
