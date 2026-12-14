@@ -16,7 +16,7 @@ import json
 LAMPORTS = 1_000_000_000
 
 # --- tunables -------------------------------------------------------------
-BASE_SIZE = 0.30          # SOL per entry at full conviction
+BASE_SIZE = 0.60          # SOL per entry at full conviction
 MIN_SIZE = 0.05           # SOL floor so round trips clear the 0.01 bar
 MAX_POSITIONS = 5
 MIN_REAL_RESERVE = 12.0   # SOL of real quote reserve before we touch a coin
