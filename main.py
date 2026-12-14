@@ -20,11 +20,11 @@ BASE_SIZE = 0.30          # SOL per entry at full conviction
 MIN_SIZE = 0.05           # SOL floor so round trips clear the 0.01 bar
 MAX_POSITIONS = 5
 MIN_REAL_RESERVE = 12.0   # SOL of real quote reserve before we touch a coin
-MIN_BUYERS = 24           # distinct buyers seen
-MIN_TRADES = 48
-MIN_BUY_RATIO = 5.0       # buy SOL / sell SOL
-MIN_RISE = 1.60           # price vs first seen
-MAX_RISE = 2.8            # already parabolic: refuse to chase
+MIN_BUYERS = 18           # distinct buyers seen
+MIN_TRADES = 36
+MIN_BUY_RATIO = 3.6       # buy SOL / sell SOL
+MIN_RISE = 1.45           # price vs first seen
+MAX_RISE = 2.6            # already parabolic: refuse to chase
 MAX_AGE_SLOTS = 1800      # entry window after first sighting (~12 min)
 TAKE_PROFIT = 1.32
 STOP_LOSS = 0.88
@@ -231,8 +231,11 @@ def main():
                 rise = coin.price / coin.first_price
                 if rise < 1 + (MIN_RISE - 1) * relax or rise > MAX_RISE:
                     continue
-                # not already rolling over from its peak
-                if coin.peak and coin.price < coin.peak * 0.86:
+                # buy the first pullback after confirmation, not the
+                # vertical candle: price must be off its peak a little
+                # but not in freefall
+                if coin.peak and not (coin.peak * 0.80 <= coin.price
+                                      <= coin.peak * 0.94):
                     continue
                 score = (len(coin.buyers) * 2 + coin.trades
                          + ratio * 6 + (rise - 1) * 30)
